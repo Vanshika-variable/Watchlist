@@ -23,8 +23,11 @@ jobs:
 
       - name: Unzip & Build Debug APK
         run: |
+          ZIP_FILE=$(find . -maxdepth 2 -name "*.zip" -size +1k | head -n 1)
+          echo "Using zip: $ZIP_FILE"
+          test -n "$ZIP_FILE"
           rm -rf Watchlist-Android
-          unzip -o Watchlist-Android.zip
+          unzip -o "$ZIP_FILE"
           cd Watchlist-Android
           gradle assembleDebug
 
